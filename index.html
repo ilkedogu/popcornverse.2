@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PopcornVerse — Online 3B Sinema</title>
+<meta name="description" content="Arkadaşlarınla aynı salonda, aynı anda film izle. Kendi sinemanı kur, büyüt, yönet.">
+<meta name="theme-color" content="#030605">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 26h36l-5 32H19z' fill='%230b1a12' stroke='%2339ff7f' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='8' fill='%23fff3cf'/%3E%3Ccircle cx='32' cy='16' r='9' fill='%23fff3cf'/%3E%3Ccircle cx='42' cy='22' r='8' fill='%23fff3cf'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<!-- ======================= 1) GİRİŞ ======================= -->
+<section id="scr-splash" class="screen active">
+  <div class="filmstrip top"></div>
+  <div class="sp-beam l"></div><div class="sp-beam r"></div>
+  <div class="sp-grid"></div>
+  <div class="sp-float" id="sp-float"></div>
+  <header class="sp-head">
+    <div class="logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="bk"><path d="M13 27h38l-5 31H18z"/></clipPath></defs><path d="M13 27h38l-5 31H18z" fill="#071a10"/><g clip-path="url(#bk)" fill="#39ff7f"><rect x="21" y="20" width="6" height="40"/><rect x="37" y="20" width="6" height="40"/></g><path d="M13 27h38l-5 31H18z" fill="none" stroke="#39ff7f" stroke-width="2.5" stroke-linejoin="round"/><g fill="#fff3cf" stroke="#d9a54a" stroke-width="1.5"><circle cx="20" cy="23" r="7"/><circle cx="44" cy="23" r="7"/><circle cx="31" cy="17" r="9"/><circle cx="38" cy="27" r="5"/><circle cx="26" cy="27" r="5"/></g></svg>
+      <b>POPCORNVERSE</b>
+    </div>
+    <p class="sp-tag">Arkadaşlarınla aynı salonda, aynı anda. Kendi sinemanı kur, büyüt, yönet.</p>
+  </header>
+  <div class="sp-stage">
+    <button id="big-popcorn" aria-label="Patlamış mısıra dokun ve sinemaya gir">
+      <span class="halo"></span><span class="ring"></span><span class="ring b"></span>
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="pcg" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fffef8"/><stop offset=".5" stop-color="#fff0c4"/><stop offset="1" stop-color="#f1c76a"/></radialGradient>
+        </defs>
+        <g fill="url(#pcg)" stroke="#c98d34" stroke-width="8">
+          <circle cx="200" cy="215" r="118"/><circle cx="118" cy="175" r="74"/><circle cx="282" cy="170" r="76"/><circle cx="150" cy="105" r="68"/><circle cx="252" cy="100" r="70"/><circle cx="200" cy="70" r="58"/><circle cx="92" cy="255" r="62"/><circle cx="308" cy="255" r="64"/><circle cx="138" cy="315" r="66"/><circle cx="262" cy="318" r="68"/><circle cx="200" cy="332" r="62"/><circle cx="332" cy="192" r="48"/><circle cx="70" cy="190" r="46"/>
+        </g>
+        <g fill="url(#pcg)">
+          <circle cx="200" cy="215" r="118"/><circle cx="118" cy="175" r="74"/><circle cx="282" cy="170" r="76"/><circle cx="150" cy="105" r="68"/><circle cx="252" cy="100" r="70"/><circle cx="200" cy="70" r="58"/><circle cx="92" cy="255" r="62"/><circle cx="308" cy="255" r="64"/><circle cx="138" cy="315" r="66"/><circle cx="262" cy="318" r="68"/><circle cx="200" cy="332" r="62"/><circle cx="332" cy="192" r="48"/><circle cx="70" cy="190" r="46"/>
+        </g>
+        <g fill="#f3bf45" opacity=".45"><ellipse cx="104" cy="198" rx="20" ry="10"/><ellipse cx="304" cy="214" rx="22" ry="11"/><ellipse cx="176" cy="122" rx="16" ry="8"/><ellipse cx="246" cy="300" rx="24" ry="12"/><ellipse cx="146" cy="332" rx="18" ry="9"/><ellipse cx="320" cy="262" rx="14" ry="8"/></g>
+        <g fill="#a3561a" opacity=".85"><path d="M186 362q9-11 18 0q-9 7-18 0z"/><path d="M84 286q6-10 14-3q-6 8-14 3z"/><path d="M312 296q8-8 14 1q-8 6-14-1z"/><path d="M232 52q7-8 13 0q-7 5-13 0z"/></g>
+        <g fill="#fff" opacity=".8"><ellipse cx="128" cy="140" rx="17" ry="8" transform="rotate(-30 128 140)"/><ellipse cx="226" cy="58" rx="14" ry="6" transform="rotate(-15 226 58)"/><ellipse cx="290" cy="128" rx="12" ry="6" transform="rotate(-35 290 128)"/><ellipse cx="96" cy="232" rx="9" ry="5" transform="rotate(-40 96 232)"/></g>
+        <g stroke="#3a2412" stroke-width="5" stroke-linecap="round" fill="none"><path d="M146 176q20-12 38-2"/><path d="M218 174q18-10 38 2"/></g>
+        <g class="pc-eye"><ellipse cx="166" cy="214" rx="25" ry="29" fill="#fff" stroke="#3a2412" stroke-width="4.5"/><g id="pupL"><circle cx="166" cy="218" r="14.5" fill="#160f0a"/><circle cx="172" cy="210" r="5.5" fill="#fff"/><circle cx="160" cy="224" r="2.6" fill="#fff"/></g></g>
+        <g class="pc-eye"><ellipse cx="236" cy="214" rx="25" ry="29" fill="#fff" stroke="#3a2412" stroke-width="4.5"/><g id="pupR"><circle cx="236" cy="218" r="14.5" fill="#160f0a"/><circle cx="242" cy="210" r="5.5" fill="#fff"/><circle cx="230" cy="224" r="2.6" fill="#fff"/></g></g>
+        <g fill="#ff8fb0" opacity=".55"><ellipse cx="126" cy="256" rx="19" ry="10"/><ellipse cx="276" cy="256" rx="19" ry="10"/></g>
+        <path d="M174 260q27 30 54 0z" fill="#6e231a" stroke="#3a2412" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M188 272q13 11 26 0q-13-5-26 0z" fill="#ff7a8a"/>
+      </svg>
+    </button>
+  </div>
+  <div class="tap-hint loading" id="tap-hint"><span class="dot"></span><span id="tap-txt">Sinema hazırlanıyor…</span></div>
+  <div class="sp-marquee"><div id="marq"></div></div>
+  <div class="filmstrip bot"></div>
+</section>
+
+<!-- ======================= 2) KAYIT ======================= -->
+<section id="scr-register" class="screen">
+  <div class="filmstrip top"></div>
+  <div class="reg">
+    <form class="reg-form glass" id="reg-form" autocomplete="off" onsubmit="return false">
+      <div class="reg-top">
+        <span class="badge">🎟 Yeni üyelik</span>
+        <h2 style="margin-top:12px">Biletini kes,<br><em>karakterini yarat.</em></h2>
+        <p>Salonda herkes seni bu karakterle görecek. Sonra istediğin zaman değiştirebilirsin.</p>
+      </div>
+      <div class="steps" id="steps">
+        <button type="button" data-step="0" class="on"><i>1</i>HESAP</button>
+        <button type="button" data-step="1"><i>2</i>GÖRÜNÜM</button>
+        <button type="button" data-step="2"><i>3</i>STİL</button>
+      </div>
+      <div class="reg-body">
+        <div class="step on" data-step="0">
+          <label class="field"><span>Kullanıcı adı</span><input class="input" id="f-name" maxlength="16" placeholder="örn. MisirKralı" required></label>
+          <div class="field"><span>Karakterin</span>
+            <div class="gender" id="gender">
+              <button type="button" data-g="f"><svg viewBox="0 0 64 64"><path d="M14 40c0-18 6-30 18-30s18 12 18 30c0 8-4 14-6 18H20c-2-4-6-10-6-18z" fill="#3b2416"/><circle cx="32" cy="32" r="14" fill="#f3c9a6"/><path d="M18 30c2-10 8-14 14-14s12 4 14 14c-6-2-10-6-12-10-4 6-10 9-16 10z" fill="#3b2416"/><circle cx="27" cy="33" r="2" fill="#222"/><circle cx="37" cy="33" r="2" fill="#222"/><path d="M28 39q4 3 8 0" stroke="#a0453a" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>Kadın</b><small>uzun, topuz, kâkül…</small></button>
+              <button type="button" data-g="m"><svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="15" fill="#e0ac82"/><path d="M16 30c0-12 8-17 16-17s16 5 16 17c-4-5-8-7-12-7-6 0-10-1-14-4-2 4-4 7-6 11z" fill="#1b1412"/><circle cx="27" cy="35" r="2" fill="#222"/><circle cx="37" cy="35" r="2" fill="#222"/><path d="M28 41q4 3 8 0" stroke="#7a3a2a" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>Erkek</b><small>kısa, dikleşik, kıvırcık…</small></button>
+            </div>
+          </div>
+          <label class="field"><span>Favori film türün</span>
+            <select class="input" id="f-genre"><option>Bilim Kurgu</option><option>Aksiyon</option><option>Komedi</option><option>Korku</option><option>Romantik</option><option>Animasyon</option><option>Dram</option><option>Belgesel</option></select>
+          </label>
+        </div>
+        <div class="step" data-step="1">
+          <div class="field"><span>Ten rengi</span><div class="swatches" id="sw-skin"></div></div>
+          <div class="field"><span>Saç modeli</span><div class="chips" id="ch-hair"></div></div>
+          <div class="field"><span>Saç rengi</span><div class="swatches" id="sw-haircol"></div></div>
+          <div class="field"><span>Göz rengi</span><div class="swatches" id="sw-eye"></div></div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="field"><span>Üst</span><div class="chips" id="ch-top"></div></div>
+          <div class="field"><span>Üst rengi</span><div class="swatches" id="sw-top"></div></div>
+          <div class="field"><span>Alt</span><div class="chips" id="ch-bottom"></div></div>
+          <div class="field"><span>Alt rengi</span><div class="swatches" id="sw-bottom"></div></div>
+          <div class="field"><span>Ayakkabı</span><div class="swatches" id="sw-shoe"></div></div>
+          <div class="field"><span>Aksesuar</span><div class="chips" id="ch-acc"></div></div>
+        </div>
+      </div>
+      <div class="reg-foot">
+        <button type="button" class="btn" id="btn-rand" title="Rastgele görünüm">🎲 Rastgele</button>
+        <button type="button" class="btn" id="btn-back" hidden>← Geri</button>
+        <button type="button" class="btn primary" id="btn-next">Devam →</button>
+      </div>
+    </form>
+    <div class="reg-stage">
+      <canvas id="reg-cv"></canvas>
+      <div class="stage-tag"><b>KARAKTER</b><span>SÜRÜKLE VE DÖNDÜR</span></div>
+      <div class="stage-ui">
+        <div class="pose-btns">
+          <button class="btn sm glass" data-pose="wave">👋 Selam</button>
+          <button class="btn sm glass" data-pose="dance">🕺 Dans</button>
+          <button class="btn sm glass" data-pose="cheer">🙌 Yaşasın</button>
+          <button class="btn sm glass" data-pose="clap">👏 Alkış</button>
+        </div>
+        <div class="nameplate glass"><b id="np-name">İsimsiz Seyirci</b><span id="np-sub">Bilim Kurgu tutkunu</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="filmstrip bot"></div>
+</section>
+
+<!-- ======================= 3) ODALAR ======================= -->
+<section id="scr-rooms" class="screen">
+  <div class="rooms-bg"></div>
+  <div class="filmstrip top" style="position:fixed"></div>
+  <div class="rooms">
+    <div class="r-top">
+      <div class="logo" style="gap:10px"><svg viewBox="0 0 64 64" style="width:38px;height:38px"><path d="M13 27h38l-5 31H18z" fill="#071a10" stroke="#39ff7f" stroke-width="3"/><g fill="#fff3cf" stroke="#d9a54a" stroke-width="1.5"><circle cx="20" cy="23" r="7"/><circle cx="44" cy="23" r="7"/><circle cx="31" cy="17" r="9"/></g></svg><b style="font-size:1.3rem">POPCORNVERSE</b></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="me-pill glass"><div class="me-ava" id="me-ava">?</div><div><b id="me-name">—</b><small><span class="coins">💰 <span id="me-coins">0</span></span> · <span id="me-genre"></span></small></div></div>
+        <button class="btn" id="btn-edit">✏️ Karakteri düzenle</button>
+        <button class="btn ghost sm" id="btn-logout" title="Bu tarayıcıdaki profili sil">Çıkış</button>
+      </div>
+    </div>
+    <div class="r-hero">
+      <span class="badge">● Canlı · Tarayıcıdan tarayıcıya</span>
+      <h1 style="margin-top:16px">Bu gece hangi<br><em>salondasın?</em></h1>
+      <p>Kendi sinemanı aç ve moderatör ol, ya da bir arkadaşının oda koduyla içeri gir.</p>
+    </div>
+    <div class="r-cards">
+      <div class="tcard host glass">
+        <div class="perf"></div><div class="stub"><span>MODERATÖR · ADMIT ONE</span></div>
+        <div class="inner">
+          <h3><span class="ic">🎬</span>Sinemanı Aç</h3>
+          <p>Kontrol odası, ışıklar, perde, bilet zımbası ve el feneri sende. Satış yaptıkça sinemanın seviyesi artar.</p>
+          <div class="save-box" id="save-box"></div>
+          <label class="field"><span>Oda adı</span><input class="input" id="f-room" maxlength="24" placeholder="Gece Seansı"></label>
+          <button class="btn primary big" id="btn-host" style="width:100%">Odayı Kur ve Gir 🍿</button>
+        </div>
+      </div>
+      <div class="tcard glass">
+        <div class="perf"></div><div class="stub"><span>MİSAFİR · ADMIT ONE</span></div>
+        <div class="inner">
+          <h3><span class="ic">🎟</span>Odaya Katıl</h3>
+          <p>Arkadaşının paylaştığı 6 haneli oda kodunu gir. Davet linkiyle geldiysen kod otomatik dolar.</p>
+          <label class="field"><span>Oda kodu</span><input class="input code-input" id="f-code" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false"></label>
+          <button class="btn big" id="btn-join" style="width:100%">Salona Katıl →</button>
+          <div class="recent"><h4>Son odalar</h4><div class="chips" id="recent-list"><span style="color:var(--dim);font-size:.85rem">Henüz yok</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="how">
+      <div><b>01</b><h5>Odanı kur</h5><p>Oda kodunu ve davet linkini arkadaşlarına gönder. Herkes kendi karakteriyle gelir.</p></div>
+      <div><b>02</b><h5>Sinemanı işlet</h5><p>Gişe ve büfe satışlarıyla seviye atla. Her seviyede +5 koltuk, yeni salonlar ve dekor açılır.</p></div>
+      <div><b>03</b><h5>Filmi başlat</h5><p>Kontrol odasından mp4 yükle. Kapılar kapanır, ışıklar söner, perde açılır, projektör yanar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OYUN ======================= -->
+<div id="game" hidden>
+  <canvas id="world" tabindex="0"></canvas>
+
+  <div class="hud hud-tl">
+    <div class="room-card glass">
+      <div class="rc-ic">🍿</div>
+      <div><b id="rc-name">Oda</b><small><span class="code-chip" id="rc-code" title="Kodu kopyala">------</span><span id="rc-on">👥 1</span><span id="rc-net">● çevrimiçi</span></small></div>
+    </div>
+    <div class="zone glass" id="zone"><i></i><span id="zone-name">Lobi</span></div>
+  </div>
+
+  <div class="hud hud-tc">
+    <div class="lvl glass" id="lvl" title="Sinema seviyesi">
+      <div class="lvl-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/><circle id="lvl-fg" cx="22" cy="22" r="18" fill="none" stroke="var(--neon)" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="113" style="transition:stroke-dashoffset .6s;filter:drop-shadow(0 0 4px var(--neon))"/></svg><b id="lvl-num">1</b></div>
+      <div class="lvl-req" id="lvl-req"></div>
+    </div>
+  </div>
+
+  <div class="hud hud-tr">
+    <div class="coins glass" id="hud-coins" title="Kasa">💰 <span id="coin-n">0</span></div>
+    <button class="ib glass" id="b-inv" data-tip="Davet linki">🔗</button>
+    <button class="ib glass" id="b-map" data-tip="Harita / Işınlan">🗺️</button>
+    <button class="ib glass" id="b-market" data-tip="Market" hidden>🛒</button>
+    <button class="ib glass" id="b-big" data-tip="Büyük ekran (T)">📺</button>
+    <button class="ib glass" id="b-set" data-tip="Ayarlar">⚙️</button>
+    <button class="ib glass" id="b-help" data-tip="Kontroller">❔</button>
+    <button class="ib glass" id="b-exit" data-tip="Odadan çık">🚪</button>
+  </div>
+
+  <div id="help" class="glass" hidden>
+    <button class="x" id="help-x">✕</button>
+    <h6>KONTROLLER</h6>
+    <div><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> yürü · <span class="kbd">Shift</span> koş</div>
+    <div><span class="kbd">Boşluk</span> zıpla · Sürükle: kamera</div>
+    <div><span class="kbd">E</span> etkileşim / otur / satın al</div>
+    <div><span class="kbd">T</span> büyük ekran · <span class="kbd">Enter</span> sohbet</div>
+    <div><span class="kbd">Z</span><span class="kbd">X</span><span class="kbd">C</span><span class="kbd">V</span> selam · alkış · dans · yaşasın</div>
+    <div><span class="kbd">Q</span> elindekini ye/iç · <span class="kbd">G</span> bırak</div>
+    <div id="help-host"><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> el · zımba · fener · <span class="kbd">F</span> kullan</div>
+  </div>
+
+  <div class="hud hud-bc">
+    <div id="prompt" class="glass" hidden></div>
+    <div class="bar glass" id="bar"></div>
+  </div>
+
+  <div class="hud hud-bl">
+    <div id="ticket-box"></div>
+    <div id="hold-box"></div>
+  </div>
+
+  <aside id="chat" class="hud glass">
+    <div class="ch-tabs"><button class="on" data-tab="g">💬 Sohbet</button><button data-tab="y">🎬 Film yorumları</button><button class="x" id="ch-min" title="Küçült">▾</button></div>
+    <div id="msgs"></div>
+    <form id="cf" autocomplete="off"><input id="ci" maxlength="160" placeholder="Salona bir şey yaz…"><button>➤</button></form>
+  </aside>
+
+  <aside id="ctrl" hidden>
+    <div class="c-head"><span class="rec" id="c-rec"></span><div><b>KONTROL ODASI</b><small id="c-status">PROJEKTÖR HAZIR</small></div><button class="close" id="c-close">✕</button></div>
+    <div class="c-tabs" id="c-tabs">
+      <button class="on" data-pane="show"><i>🎞️</i>Gösterim</button>
+      <button data-pane="light"><i>💡</i>Işık & Kapı</button>
+      <button data-pane="level"><i>⭐</i>Seviye</button>
+      <button data-pane="ann"><i>📢</i>Anons</button>
+    </div>
+    <div class="c-body">
+      <div class="c-pane on" data-pane="show">
+        <div class="monitor"><span class="live" id="c-live" hidden>● CANLI</span><div class="now" id="c-now"><small>PERDE KAPALI</small><b>Bir film seç</b><div class="eq" id="c-eq" hidden><i></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.05s"></i></div></div><div class="scan"></div></div>
+        <div class="c-sec">
+          <h6>Gösterim salonu</h6>
+          <div class="salon-pick" id="c-salons"></div>
+        </div>
+        <div class="c-sec">
+          <h6>Film kaynağı</h6>
+          <label class="drop" id="c-drop"><span class="em">🎞️</span><b>Bilgisayarından .mp4 yükle</b><small>Sürükle-bırak ya da tıkla · Misafirlere canlı aktarılır</small><input type="file" id="c-file" accept="video/*" hidden></label>
+          <div class="or">VEYA LİNK</div>
+          <div class="row"><input class="input" id="c-url" placeholder="YouTube ya da .mp4 linki"><button class="btn" id="c-urlgo" style="flex:0 0 auto">Yükle</button></div>
+          <label class="field" style="margin:12px 0 0"><span>Film adı (salondaki ekranlarda görünür)</span><input class="input" id="c-title" maxlength="40" placeholder="Gece Yarısı Ekspresi"></label>
+        </div>
+        <div class="c-sec">
+          <h6>Oynatma <span id="c-src" style="color:var(--neon)"></span></h6>
+          <div class="seek"><span id="c-t0">00:00</span><input type="range" id="c-seek" min="0" max="1000" value="0"><span id="c-t1">00:00</span></div>
+          <div class="transport">
+            <button class="tbtn" id="c-rew" title="10 sn geri">⏪</button>
+            <button class="tbtn main" id="c-pp" title="Oynat / Duraklat">▶</button>
+            <button class="tbtn" id="c-fwd" title="10 sn ileri">⏩</button>
+            <button class="tbtn" id="c-stop" title="Gösterimi bitir">■</button>
+          </div>
+          <div class="tog"><div>🤖 Otomatik sinema modu<small>Film başlayınca kapılar kapanır, ışıklar söner, perde açılır</small></div><button class="switch on" id="tg-auto"></button></div>
+        </div>
+      </div>
+      <div class="c-pane" data-pane="light">
+        <div class="c-sec"><h6>Salon ışıkları</h6>
+          <div class="lights" id="c-lights"><button class="lbtn" data-l="open"><div class="bulb"></div><b>Açık</b></button><button class="lbtn" data-l="dim"><div class="bulb"></div><b>Loş</b></button><button class="lbtn" data-l="off"><div class="bulb"></div><b>Kapalı</b></button></div>
+        </div>
+        <div class="c-sec"><h6>Kapılar ve perde</h6>
+          <div class="tog"><div>🚪 Salon kapıları<small id="c-door-s">Açık</small></div><button class="switch on" id="tg-doors"></button></div>
+          <div class="tog"><div>🎭 Perde<small id="c-cur-s">Kapalı</small></div><button class="switch" id="tg-curtain"></button></div>
+        </div>
+        <div class="c-sec"><h6>Şov <span class="badge" id="c-laser-lock">MARKET</span></h6>
+          <div class="row"><button class="btn" id="c-laser">✨ Lazer şovu</button><button class="btn" id="c-break">☕ Ara ver</button></div>
+        </div>
+        <div class="c-sec"><h6>Durum</h6><div class="status-grid" id="c-stat"></div></div>
+        <div class="c-sec"><h6>Ses seviyesi</h6><div class="vu" id="c-vu"></div></div>
+      </div>
+      <div class="c-pane" data-pane="level"><div id="c-level"></div></div>
+      <div class="c-pane" data-pane="ann">
+        <div class="c-sec"><h6>Salon anonsu</h6>
+          <textarea class="input" id="c-ann" maxlength="120" placeholder="Değerli seyircilerimiz, filmimiz 5 dakika içinde başlıyor…"></textarea>
+          <div class="ann-preset" id="c-presets"></div>
+          <button class="btn primary" id="c-annsend" style="width:100%;margin-top:12px">📢 Herkese duyur</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toasts"></div>
+  <div id="floaters"></div>
+  <div id="announce"></div>
+  <div id="modal-root"></div>
+
+  <div id="ytmini" hidden><div class="yt-host" id="yt-host"></div><div class="yt-bar"><button id="yt-big" title="Büyüt (T)">⛶</button><button id="yt-x" title="Gizle">✕</button></div></div>
+
+  <div id="big">
+    <div class="frame">
+      <video id="vid" playsinline preload="auto"></video>
+      <div class="nosrc" id="big-nosrc"><b>Perde kapalı</b>Moderatör kontrol odasından bir film başlattığında burada izleyebilirsin.</div>
+      <div class="bar-top"><b id="big-title">PopcornVerse</b><span class="sp"></span><span class="pill glass" id="big-time"></span><button class="btn sm" id="big-x">✕ Salona dön (T)</button></div>
+      <div class="reacts glass" id="big-reacts"></div>
+    </div>
+  </div>
+
+  <div id="levelup" hidden><canvas id="lu-cv"></canvas><div class="lu"><small>SİNEMAN BÜYÜDÜ</small><b id="lu-n">2</b><span id="lu-t">Yeni koltuklar ve dekor açıldı!</span></div></div>
+</div>
+
+<!-- ======================= GEÇİŞ ======================= -->
+<div id="loader"><canvas id="ld-cv"></canvas><div class="lt" id="ld-text"></div></div>
+
+<script>
+/* Giriş ekranı: modüller yüklenirken bile canlı olsun */
+(function(){
+  var f=document.getElementById('sp-float'),h='';
+  for(var i=0;i<26;i++){h+='<i style="left:'+(Math.random()*100)+'%;--s:'+(10+Math.random()*26)+'px;--d:'+(9+Math.random()*12)+'s;--dl:-'+(Math.random()*20)+'s;--x:'+((Math.random()-.5)*200)+'px"></i>';}
+  f.innerHTML=h;
+  var items=['🎬 <b>6</b> SALON','🎟 GİŞE & BİLET OTOMATI','🍿 BÜFE & ATIŞTIRMALIK OTOMATI','🎛 KONTROL ODASI','👑 VIP YATAR KOLTUKLAR','💡 IŞIK · PERDE · PROJEKTÖR','💬 CANLI SOHBET & FİLM YORUMLARI','⭐ SEVİYE ATLA, SİNEMANI BÜYÜT','🔦 FENER & BİLET ZIMBASI'];
+  var m=items.map(function(s){return '<span>'+s+'</span>'}).join('');document.getElementById('marq').innerHTML=m+m;
+  var L=document.getElementById('pupL'),R=document.getElementById('pupR'),B=document.getElementById('big-popcorn');
+  addEventListener('pointermove',function(e){var r=B.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.54,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300)*9;var t='translate('+(dx/d*k)+'px,'+(dy/d*k)+'px)';L.style.transform=t;R.style.transform=t;});
+  window.__pvPending=false;
+  B.addEventListener('click',function(){ if(window.PV&&PV.ready){PV.UI.splashClick();} else {window.__pvPending=true;} });
+})();
+</script>
+<script type="module">
+/* Three.js + eklentiler modül olarak yüklenir, oyun dosyaları klasik script olarak sırayla eklenir.
+   Böylece site hem sunucuda hem de doğrudan dosyadan açılınca çalışır. */
+const failMsg = (why) => {
+  const d = document.createElement('div'); d.className = 'sp-err glass';
+  d.innerHTML = '<b style="font-size:1.1rem">Sinema yüklenemedi 😢</b><br>' + why + '<br><small style="color:var(--mute)">İnternet bağlantını kontrol et ve sayfayı yenile.</small>';
+  document.getElementById('scr-splash').appendChild(d);
+};
+try {
+  const THREE = await import('three');
+  const [{ RoundedBoxGeometry }, { EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }, { RoomEnvironment }, { mergeGeometries }] = await Promise.all([
+    import('three/addons/geometries/RoundedBoxGeometry.js'),
+    import('three/addons/postprocessing/EffectComposer.js'),
+    import('three/addons/postprocessing/RenderPass.js'),
+    import('three/addons/postprocessing/UnrealBloomPass.js'),
+    import('three/addons/postprocessing/OutputPass.js'),
+    import('three/addons/environments/RoomEnvironment.js'),
+    import('three/addons/utils/BufferGeometryUtils.js'),
+  ]);
+  window.THREE = THREE;
+  window.THREEX = { RoundedBoxGeometry, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoomEnvironment, mergeGeometries };
+  const files = ['js/core.js', 'js/transition.js', 'js/avatar.js', 'js/world.js', 'js/game.js', 'js/net.js', 'js/ui.js'];
+  for (const f of files) {
+    await new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => no(new Error(f + ' yüklenemedi')); document.body.appendChild(s); });
+  }
+  await PV.boot();
+} catch (e) { console.error(e); failMsg(e.message || String(e)); }
+</script>
+</body>
+</html>
